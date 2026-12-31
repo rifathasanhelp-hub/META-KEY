@@ -1,1 +1,42 @@
-
+{
+  "packages": [
+    {
+      "name": "1 Hour",
+      "duration_h": 1,
+      "price": 50,
+      "currency": "BDT"
+    },
+    {
+      "name": "6 Hours",
+      "duration_h": 6,
+      "price": 150,
+      "currency": "BDT"
+    },
+    {
+      "name": "1 Day",
+      "duration_h": 24,
+      "price": 300,
+      "currency": "BDT"
+    },
+    {
+      "name": "7 Days",
+      "duration_h": 168,
+      "price": 1500,
+      "currency": "BDT"
+    },
+    {
+      "name": "15 Days",
+      "duration_h": 360,
+      "price": 2500,
+      "currency": "BDT"
+    },
+    {
+      "name": "30 Days",
+      "duration_h": 720,
+      "price": 5000,
+      "currency": "BDT"
+    }
+  ],
+  "activations": [],
+  "updated": "2026-12-31 18:26 UTC"
+}
