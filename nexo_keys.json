@@ -57,7 +57,17 @@
       "issued_at": 1798745271,
       "expires_at": 1801337271,
       "revoked": false
+    },
+    {
+      "device": "DEV-A2E4D0419AEA",
+      "package": "30 Days",
+      "duration_h": 720,
+      "price": 5000,
+      "currency": "BDT",
+      "issued_at": 1798747175,
+      "expires_at": 1801339175,
+      "revoked": false
     }
   ],
-  "updated": "2026-12-31 19:27:51 UTC"
+  "updated": "2026-12-31 19:59:35 UTC"
 }
