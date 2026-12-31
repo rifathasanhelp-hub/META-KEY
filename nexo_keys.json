@@ -37,6 +37,17 @@
       "currency": "BDT"
     }
   ],
-  "activations": [],
-  "updated": "2026-12-31 18:26 UTC"
+  "activations": [
+    {
+      "device": "DEV-56A06DFA8B02",
+      "package": "6 Hours",
+      "duration_h": 6,
+      "price": 150,
+      "currency": "BDT",
+      "issued_at": 1798741790,
+      "expires_at": 1798763390,
+      "revoked": false
+    }
+  ],
+  "updated": "2026-12-31 18:29:50 UTC"
 }
