@@ -74,8 +74,12 @@ nav{background:#080D18f5;border-color:var(--ln)}nav button{border:0;background:n
 .ov form{background:#0A0F1C}.toast{background:#0E1422}
 .auth{background:radial-gradient(500px 300px at 50% 20%,#00f59b10,transparent)}.auth .logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 @media(min-width:800px){nav{top:14px;bottom:14px;left:14px;right:auto;width:196px}nav button{border-radius:14px}}
-</style>
-</head><body><div id="root"></div><div id="modal"></div><div id="toasts" role="status"></div>
+header{position:sticky;top:0;z-index:4;background:#060A14f2;padding-top:12px;margin-top:-12px}
+.card{background:linear-gradient(180deg,#0D1424,#090E1A);box-shadow:inset 0 1px 0 #ffffff0a,0 12px 32px #0006}
+button.pri{background:linear-gradient(135deg,#2dffb0,#00d985);box-shadow:0 6px 20px #00f59b33}
+.kpi:before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent)}
+.auth .card{max-width:380px;border-color:#00f59b33}
+</style></head><body><div id="root"></div><div id="modal"></div><div id="toasts" role="status"></div>
 <script>
 const $=s=>document.querySelector(s),val=id=>$('#'+id).value.trim();
 const P={off:'M3 3l18 18M10 5h2c6 0 10 7 10 7l-3 4M6 7c-3 2-4 5-4 5s4 7 10 7l4-1',home:'M3 11l9-8 9 8v10H3z',zap:'M13 2L3 14h9l-1 8 10-12h-9z',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',box:'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',gear:'M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M7 16v4',lock:'M5 11h14v10H5zM8 11V7a4 4 0 018 0v4',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6',copy:'M9 9h12v12H9zM5 15H3V3h12v2',check:'M5 12l5 5 9-10',sync:'M21 12a9 9 0 11-3-6.7L21 8M21 3v5h-5',money:'M12 2v20M17 6H9a3 3 0 000 6h6a3 3 0 010 6H6',x:'M6 6l12 12M18 6L6 18'};
@@ -97,7 +101,7 @@ const busy=(b,on)=>{b.disabled=!!on;b.classList.toggle('load',!!on)};
 function closeModal(f){const o=f&&f.closest('.ov');if(o){o.classList.add('out');setTimeout(()=>o.remove(),160)}}
 function modal(title,body,ok,fn){$('#modal').innerHTML=`<div class="ov"><form class="card" role="dialog" aria-modal="true"><h2>${title}</h2>${body}<p class="ferr" role="alert"></p><div class="row" style="margin-top:18px;justify-content:flex-end"><button type="button" data-a="close">Cancel</button><button class="pri">${ok}</button></div></form></div>`;const f=$('#modal form');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.pri');if(b.disabled)return;busy(b,1);let r;try{r=await fn()}catch(x){r=x.message}if(typeof r=='string'){busy(b,0);f.querySelector('.ferr').textContent=r}else closeModal(f)}}
 const field=(id,l,v='',t='text',x='')=>`<label for="${id}">${l}</label><input id="${id}" type="${t}" value="${esc(v)}" ${x}>`;
-const secret=(id,l,v='')=>`<label for="${id}">${l}</label><div class="row"><input id="${id}" type="password" value="${esc(v)}" autocomplete="off"><button type="button" data-a="eye" data-i="${id}" aria-label="Show or hide">${ic('eye')}</button></div>`;
+const secret=(id,l,v='')=>`<label for="${id}">${l}</label><div class="row"><input id="${id}" type="password" value="${esc(v)}" autocomplete="${id=='pw'?'current-password':id=='token'?'off':'new-password'}" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" data-a="eye" data-i="${id}" aria-label="Show or hide">${ic('eye')}</button></div>`;
 /* GitHub */
 let syncMsg='';
 function setSync(s,m=''){sync=s;syncMsg=m;const e=$('#pill');if(e)e.innerHTML=pill();document.querySelectorAll('[data-a=pull],[data-a=push]').forEach(b=>busy(b,s=='busy'))}
@@ -115,8 +119,8 @@ const owner=()=>get('nexo_owner'),authed=()=>{const o=owner();return o&&[localSt
 async function makeOwner(email,pw){const salt=crypto.randomUUID?crypto.randomUUID():String(Math.random());set('nexo_owner',{email,salt,hash:await hash(salt+pw)})}
 const pwCheck=(a,b)=>a.length<8?'Password needs at least 8 characters':a!==b?'Passwords do not match':'';
 function signIn(remember){localStorage.removeItem('nexo_s');sessionStorage.removeItem('nexo_s');(remember?localStorage:sessionStorage).setItem('nexo_s',owner().hash)}
-function authView(){const n=!owner();$('#root').innerHTML=`<div class="auth"><form class="card" novalidate><div class="logo">${ic('zap')} NEXO</div><h1>${n?'Create Owner Account':'Welcome back'}</h1>${field('em','Owner email',n?'prome@57@gmail.com':'','text','autocomplete="username"')}${secret('pw','Password')}${n?secret('pw2','Confirm password'):'<label class="row"><input type="checkbox" id="rem"> Remember session</label>'}<p class="ferr" role="alert"></p><button class="pri" style="width:100%;margin-top:16px">${n?'Create account':'Log in'}</button>${n?'':'<button type="button" class="link" data-a="forgot">Forgot password?</button>'}</form></div>`;
-const f=$('#root form');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.pri'),err=m=>{busy(b,0);f.querySelector('.ferr').textContent=m};if(b.disabled)return;busy(b,1);try{const em=val('em'),pw=$('#pw').value;if(!em||!pw)return err('Enter your email and password');if(n){const m=pwCheck(pw,$('#pw2').value);if(m)return err(m);await makeOwner(em,pw);signIn()}else{const o=owner();if(em!==o.email||await hash(o.salt+pw)!==o.hash)return err('Wrong email or password');signIn($('#rem').checked)}page='dash';render()}catch(x){err('Could not sign in. Open the page over HTTPS or localhost')}}}
+function authView(){const n=!owner();$('#root').innerHTML=`<div class="auth"><form class="card" novalidate><div class="logo">${ic('zap')} NEXO</div><h1>${n?'Create Owner Account':'Welcome back'}</h1>${field('em','Owner email',n?'prome@57@gmail.com':owner().email,'text','autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"')}${secret('pw','Password')}${n?secret('pw2','Confirm password'):'<label class="row"><input type="checkbox" id="rem" checked> Remember session</label>'}<p class="ferr" role="alert"></p><button class="pri" style="width:100%;margin-top:16px">${n?'Create account':'Log in'}</button>${n?'':'<button type="button" class="link" data-a="forgot">Forgot password?</button>'}</form></div>`;
+const f=$('#root form');f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.pri'),err=m=>{busy(b,0);f.querySelector('.ferr').textContent=m};if(b.disabled)return;busy(b,1);try{const em=val('em'),pw=$('#pw').value;if(!em||!pw)return err('Enter your email and password');if(n){const m=pwCheck(pw,$('#pw2').value);if(m)return err(m);await makeOwner(em,pw);signIn()}else{const o=owner();if(em.toLowerCase()!==o.email.trim().toLowerCase())return err('This email does not match the owner account');if(await hash(o.salt+pw)!==o.hash&&await hash(o.salt+pw.trim())!==o.hash)return err('Wrong password. Tap the eye to check what you typed');signIn($('#rem').checked)}page='dash';render()}catch(x){err('Could not sign in. Open the page over HTTPS or localhost')}}}
 /* views */
 const status=a=>a.revoked?'Revoked':a.expires_at<=now()?'Expired':'Active';
 const left=t=>{let m=Math.max(0,Math.ceil((t-now())/60));const d=m/1440|0,h=m%1440/60|0;return(d?d+'d ':'')+h+'h '+m%60+'m left'};
@@ -161,5 +165,6 @@ let lastKey='',lastAt=0;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a,key=k+b.dataset.i;if(b.disabled||(k!='eye'&&key==lastKey&&Date.now()-lastAt<450))return;lastKey=key;lastAt=Date.now();if(!['close','eye','forgot'].includes(k)&&!authed())return render();A[k](b.dataset.i,b)});
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='dev')t.value=t.value.toUpperCase();if(t.id=='q'){q=t.value;$('#list').innerHTML=listHTML()}if(t.id=='ch'||t.id=='cp')preview()});
 setInterval(()=>{if(!authed())return;preview();let ended=false;document.querySelectorAll('[data-exp]').forEach(e=>{e.textContent=left(e.dataset.exp);if(e.dataset.exp<=now())ended=true});if(ended&&(page=='dash'||page=='list')&&!$('#modal').innerHTML&&document.activeElement.id!='q')render()},15000);
+navigator.storage?.persist?.();
 render();
 </script></body></html>
