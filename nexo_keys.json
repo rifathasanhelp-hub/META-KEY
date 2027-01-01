@@ -39,26 +39,6 @@
   ],
   "activations": [
     {
-      "device": "DEV-56A06DFA8B02",
-      "package": "6 Hours",
-      "duration_h": 6,
-      "price": 150,
-      "currency": "BDT",
-      "issued_at": 1798741790,
-      "expires_at": 1798763390,
-      "revoked": false
-    },
-    {
-      "device": "DEV-33C94DE981A3",
-      "package": "30 Days",
-      "duration_h": 720,
-      "price": 5000,
-      "currency": "BDT",
-      "issued_at": 1798745271,
-      "expires_at": 1801337271,
-      "revoked": false
-    },
-    {
       "device": "DEV-A2E4D0419AEA",
       "package": "30 Days",
       "duration_h": 720,
@@ -67,7 +47,17 @@
       "issued_at": 1798747175,
       "expires_at": 1801339175,
       "revoked": false
+    },
+    {
+      "device": "DEV-56A06DFA8B02",
+      "package": "1 Hour",
+      "duration_h": 1,
+      "price": 50,
+      "currency": "BDT",
+      "issued_at": 1798774348,
+      "expires_at": 1798777948,
+      "revoked": false
     }
   ],
-  "updated": "2026-12-31 19:59:35 UTC"
+  "updated": "2027-01-01 03:32:28 UTC"
 }
