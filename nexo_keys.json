@@ -51,11 +51,11 @@
     {
       "device": "DEV-56A06DFA8B02",
       "package": "1 Hour",
-      "duration_h": 27,
+      "duration_h": 51,
       "price": 50,
       "currency": "BDT",
       "issued_at": 1798774348,
-      "expires_at": 1798896583,
+      "expires_at": 1798982983,
       "revoked": false
     },
     {
@@ -69,5 +69,5 @@
       "revoked": false
     }
   ],
-  "updated": "2027-01-01 14:41:25 UTC"
+  "updated": "2027-01-02 13:22:40 UTC"
 }
